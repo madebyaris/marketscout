@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment and secrets — never commit tokens
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Tapinall / research data
+.tapinall/
+data/
+*.sqlite
+*.sqlite-journal
+
+# Logs and OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Vite
+apps/web/.vite/

@@ -1,0 +1,28 @@
+{
+  "name": "@marketscout/server",
+  "version": "0.1.0",
+  "description": "Local Hono BYOK bridge for MarketScout. Invokes the tapinall CLI with a per-run USD spend cap.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./engine": "./dist/engine.js",
+    "./llm": "./dist/llm.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --config ../../vitest.config.ts apps/server/tests"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "@marketscout/core": "workspace:*",
+    "hono": "^4.10.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

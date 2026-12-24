@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #efe8d8;
+  --color-paper-2: #e4dcc8;
+  --color-ink: #1a1712;
+  --color-ink-soft: #4a4338;
+  --color-rule: #cfc4ae;
+  --color-copper: #b5522a;
+  --color-forest: #23483a;
+  --color-gold: #c4a15a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(196, 161, 90, 0.18), transparent 55%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e7c27a;
+  color: #1a1712;
+}
