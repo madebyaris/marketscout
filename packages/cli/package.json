@@ -1,0 +1,23 @@
+{
+  "name": "@marketscout/cli",
+  "version": "0.1.0",
+  "description": "MarketScout CLI for B2B and B2C research with spend caps and RankMySEO next steps.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "marketscout": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/index.ts",
+    "test": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm --filter @marketscout/cli build && vitest run --config ../../vitest.config.ts packages/cli/tests"
+  },
+  "dependencies": {
+    "@marketscout/core": "workspace:*",
+    "@marketscout/server": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

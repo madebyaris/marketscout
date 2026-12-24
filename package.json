@@ -1,0 +1,39 @@
+{
+  "name": "marketscout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-source B2B & B2C customer discovery and marketing research workbench powered by BYOK Tapinall, with RankMySEO next-step workflows.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @marketscout/server --filter @marketscout/web dev",
+    "dev:web": "pnpm --filter @marketscout/web dev",
+    "dev:server": "pnpm --filter @marketscout/server dev",
+    "dev:demo": "VITE_DEMO_MODE=true pnpm --filter @marketscout/web dev",
+    "build": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm --filter @marketscout/cli build && pnpm --filter @marketscout/web build",
+    "build:demo": "pnpm --filter @marketscout/core build && VITE_DEMO_MODE=true pnpm --filter @marketscout/web build",
+    "typecheck": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm --filter @marketscout/cli build && vitest run",
+    "secrets:check": "node scripts/check-secrets.mjs",
+    "preview:demo": "pnpm --filter @marketscout/web preview"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.19.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
