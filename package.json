@@ -18,7 +18,7 @@
     "build:demo": "pnpm --filter @marketscout/core build && VITE_DEMO_MODE=true pnpm --filter @marketscout/web build",
     "typecheck": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm -r typecheck",
     "lint": "eslint .",
-    "test": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && vitest run",
+    "test": "pnpm --filter @marketscout/core build && pnpm --filter @marketscout/server build && pnpm --filter @marketscout/cli build && vitest run",
     "secrets:check": "node scripts/check-secrets.mjs",
     "preview:demo": "pnpm --filter @marketscout/web preview"
   },
@@ -32,5 +32,8 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.48.1",
     "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
   }
 }
